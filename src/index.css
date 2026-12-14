@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-bg-base: #121212;
+  --color-bg-sidebar: #090909;
+  --color-bg-surface: #1e1e1e;
+  --color-accent: #1db954;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #121212;
+  --bg-sidebar: #090909;
+  --bg-surface: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #a7a7a7;
+  --accent-green: #1db954;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-base: #f5f5f3;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #5c5c5c;
+  --accent-green: #159a43;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* Light Theme Adaptation Layer */
+html.light body {
+  background-color: #f5f5f3 !important;
+  color: #111111 !important;
+}
+
+/* Primary backgrounds */
+html.light .bg-\[\#121212\],
+html.light .bg-\[\#090909\],
+html.light .bg-\[\#080808\],
+html.light .bg-\[\#0B0B0B\] {
+  background-color: #f5f5f3 !important;
+}
+
+html.light .bg-\[\#121212\]\/90 {
+  background-color: rgba(245, 245, 243, 0.9) !important;
+}
+
+/* Elevated surfaces & cards */
+html.light .bg-\[\#181818\],
+html.light .bg-\[\#161616\],
+html.light .bg-\[\#151515\],
+html.light .bg-\[\#171717\],
+html.light .bg-\[\#1A1A1A\],
+html.light .bg-\[\#1C1C1C\],
+html.light .bg-\[\#1E1E1E\],
+html.light .bg-\[\#1F1F1F\],
+html.light .bg-\[\#222222\],
+html.light .bg-\[\#242424\],
+html.light .bg-\[\#262626\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Inset form & pill wells */
+html.light .bg-\[\#101010\],
+html.light .bg-\[\#111111\],
+html.light .bg-\[\#141414\] {
+  background-color: #ededeb !important;
+}
+
+html.light .bg-\[\#0B0B0B\]\/80,
+html.light .bg-\[\#0D0D0D\]\/80,
+html.light .bg-\[\#0E0E0E\]\/80,
+html.light .bg-\[\#111111\]\/80 {
+  background-color: rgba(237, 237, 235, 0.88) !important;
+}
+
+/* Blurry Mac-Curved Glass Surfaces in Light Mode */
+html.light .bg-\[\#141414\]\/80,
+html.light .bg-\[\#141414\]\/82,
+html.light .bg-\[\#141414\]\/84,
+html.light .bg-\[\#141414\]\/75,
+html.light .bg-\[\#151515\]\/75,
+html.light .bg-\[\#151515\]\/90,
+html.light .bg-\[\#161616\]\/80,
+html.light .bg-\[\#161616\]\/85,
+html.light .bg-\[\#171717\]\/80,
+html.light .bg-\[\#181818\]\/75,
+html.light .bg-\[\#181818\]\/95,
+html.light .bg-\[\#191919\]\/75 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 40px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .bg-\[\#141414\]\/70 {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Translucent white overlays -> subtle dark tints in light mode */
+html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\] {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.07\],
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/\[0\.09\],
+html.light .bg-white\/\[0\.1\] {
+  background-color: rgba(0, 0, 0, 0.065) !important;
+}
+
+html.light .hover\:bg-white\/\[0\.04\]:hover,
+html.light .hover\:bg-white\/\[0\.05\]:hover,
+html.light .hover\:bg-white\/\[0\.06\]:hover,
+html.light .hover\:bg-white\/\[0\.07\]:hover,
+html.light .hover\:bg-white\/\[0\.08\]:hover {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+html.light .hover\:bg-\[\#1B1B1B\]:hover,
+html.light .hover\:bg-\[\#1C1C1C\]:hover,
+html.light .hover\:bg-\[\#1E1E1E\]:hover,
+html.light .hover\:bg-\[\#252525\]:hover,
+html.light .hover\:bg-\[\#2A2A2A\]:hover {
+  background-color: #f8f8f6 !important;
+}
+
+/* Borders */
+html.light [class*="border-white\/"] {
+  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+
+html.light .divide-white\/\[0\.05\] > :not(:last-child) {
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Text colors */
+html.light .text-white,
+html.light .text-\[\#E6E6E6\],
+html.light .text-\[\#E5E5E5\],
+html.light .text-\[\#E2E2E2\],
+html.light .text-\[\#E0E0E0\] {
+  color: #111111 !important;
+}
+
+html.light .text-\[\#D4D4D4\],
+html.light .text-\[\#D0D0D0\],
+html.light .text-\[\#CCCCCC\],
+html.light .text-\[\#C7C7C7\],
+html.light .text-\[\#B8B8B8\] {
+  color: #2f2f2f !important;
+}
+
+html.light .text-\[\#A7A7A7\],
+html.light .text-\[\#8E8E8E\] {
+  color: #5c5c5c !important;
+}
+
+html.light .text-\[\#7C7C7C\],
+html.light .text-\[\#6E6E6E\],
+html.light .text-\[\#5E5E5E\] {
+  color: #767676 !important;
+}
+
+html.light .hover\:text-white:hover,
+html.light .group:hover .group-hover\:text-white {
+  color: #111111 !important;
+}
+
+html.light .placeholder-\[\#5E5E5E\]::placeholder,
+html.light .placeholder-\[\#6E6E6E\]::placeholder,
+html.light .placeholder-\[\#7C7C7C\]::placeholder {
+  color: #8a8a8a !important;
+}
+
+/* Primary white pill buttons invert cleanly to dark ink in light mode */
+html.light button.bg-white,
+html.light a.bg-white {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-white:hover,
+html.light a.bg-white:hover {
+  background-color: #1db954 !important;
+  color: #080808 !important;
+}
+
+/* Disabled button fallback */
+html.light .disabled\:bg-white\/10:disabled {
+  background-color: rgba(0, 0, 0, 0.09) !important;
+  color: #888888 !important;
+}
+
+/* GitHub contribution empty cell in light mode */
+html.light .bg-\[\#191919\] {
+  background-color: #eaeae5 !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Accent green legibility tweak in light mode */
+html.light .text-\[\#1DB954\] {
+  color: #159a43 !important;
+}
+
+/* Visitor direct chat green bubble stays high-contrast */
+html.light .bg-\[\#1DB954\].text-\[\#090909\] {
+  color: #080808 !important;
+}
+
+/* Subtle refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
