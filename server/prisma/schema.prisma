@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Visitor {
+  id        String    @id @default(uuid())
+  name      String
+  email     String    @unique
+  createdAt DateTime  @default(now())
+  messages  Message[]
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  sender    String
+  text      String
+  createdAt DateTime @default(now())
+  visitorId String
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+}
+
+model Admin {
+  id           String @id @default(uuid())
+  email        String @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String   @db.Text
+  category    String
+  tags        String[]
+  status      String   @default("draft")
+  featured    Boolean  @default(false)
+  readingTime Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CustomProject {
+  id          String   @id @default(uuid())
+  name        String
+  stage       String
+  description String   @db.Text
+  contextNote String   @db.Text
+  technologies String[]
+  githubUrl   String?
+  liveUrl     String?
+  createdAt   DateTime @default(now())
+}
+
+model Milestone {
+  id        String   @id
+  phase     String
+  timeframe String
+  status    String
+  title     String
+  summary   String   @db.Text
+  topics    String[]
+}
